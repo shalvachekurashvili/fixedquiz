@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO LIST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kanit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <div class="content-wrapper">
+            <div class="header">
+                <h1 class="title">TODO LIST</h1>
+                <div class="controls">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Search note..." class="search-input" />
+                        <div class="search-icon">
+                            <svg fill="none" preserveAspectRatio="none" viewBox="0 0 21 21"><path d="M20.7773 19.684L15.9056 14.812H15.8531C17.3547 13.0415 18.1136 10.7588 17.9709 8.44156C17.8282 6.12433 16.7951 3.95202 15.0876 2.37905C13.3801 0.806082 11.1306 -0.0456971 8.80958 0.0018919C6.48855 0.0494809 4.27583 0.992752 2.63427 2.63439C0.992706 4.27602 0.0494786 6.48885 0.00189181 8.80999C-0.045695 11.1311 0.806045 13.3808 2.37894 15.0883C3.95184 16.7958 6.12404 17.829 8.44117 17.9717C10.7583 18.1144 13.0408 17.3555 14.8113 15.8539C14.8113 15.8539 14.8113 15.8914 14.8113 15.9063L19.6831 20.7783C19.7527 20.8485 19.8356 20.9043 19.927 20.9424C20.0183 20.9804 20.1163 21 20.2152 21C20.3141 21 20.4121 20.9804 20.5034 20.9424C20.5948 20.9043 20.6777 20.8485 20.7473 20.7783C20.8242 20.7103 20.8862 20.6272 20.9296 20.5342C20.9731 20.4412 20.9969 20.3402 20.9997 20.2376C21.0025 20.135 20.9842 20.033 20.946 19.9377C20.9077 19.8425 20.8503 19.7561 20.7773 19.684ZM9.00276 16.4685C7.5204 16.4685 6.07133 16.0289 4.83879 15.2053C3.60625 14.3817 2.64561 13.2111 2.07833 11.8415C1.51106 10.4719 1.36263 8.96488 1.65183 7.51094C1.94102 6.05699 2.65485 4.72146 3.70303 3.67322C4.75122 2.62499 6.08669 1.91113 7.54057 1.62192C8.99445 1.33272 10.5014 1.48115 11.871 2.04845C13.2405 2.61575 14.411 3.57644 15.2346 4.80904C16.0581 6.04163 16.4977 7.49077 16.4977 8.9732C16.4977 9.9575 16.3038 10.9322 15.9272 11.8415C15.5505 12.7509 14.9985 13.5772 14.3025 14.2732C13.6065 14.9692 12.7803 15.5213 11.871 15.8979C10.9616 16.2746 9.98701 16.4685 9.00276 16.4685Z" fill="#6C63FF" /></svg>
+                        </div>
+                    </div>
+
+                    <div class="filter-dropdown">
+                        <button id="filterBtn" class="filter-btn">
+                            <span id="filterText">ALL</span>
+                            <div class="arrow-icon">
+                                <svg fill="none" preserveAspectRatio="none" viewBox="0 0 7 4"><path d="M3.5 0.5L6.5 3.5" stroke="#F7F7F7" stroke-linecap="round" stroke-linejoin="round" /><path d="M0.5 3.5L3.5 0.5" stroke="#F7F7F7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            </div>
+                        </button>
+                        <div id="filterMenu" class="filter-menu">
+                            <button class="filter-option" data-filter="all">ALL</button>
+                            <button class="filter-option" data-filter="active">ACTIVE</button>
+                            <button class="filter-option" data-filter="completed">COMPLETED</button>
+                        </div>
+                    </div>
+
+                    <button id="darkModeBtn" class="dark-mode-btn">
+                        <svg fill="none" preserveAspectRatio="none" viewBox="0 0 38 38"><rect fill="#6C63FF" height="38" rx="5" width="38" /><path clip-rule="evenodd" d="M19.1249 8.5488C19.3387 8.91735 19.321 9.3762 19.0791 9.72705C18.3455 10.7915 17.916 12.0806 17.916 13.4733C17.916 17.1243 20.8757 20.084 24.5266 20.084C25.9194 20.084 27.2085 19.6545 28.2729 18.9208C28.6238 18.6791 29.0826 18.6613 29.4512 18.8751C29.8197 19.089 30.0319 19.4962 29.9961 19.9208C29.5191 25.567 24.7867 30 19.0178 30C12.9328 30 8 25.0672 8 18.9822C8 13.2133 12.433 8.48087 18.0792 8.00392C18.5038 7.96806 18.911 8.18024 19.1249 8.5488ZM16.1799 10.6346C12.7045 11.8157 10.2036 15.1073 10.2036 18.9822C10.2036 23.8502 14.1498 27.7964 19.0178 27.7964C22.8927 27.7964 26.1843 25.2955 27.3654 21.8202C26.4741 22.1232 25.5191 22.2875 24.5266 22.2875C19.6587 22.2875 15.7124 18.3413 15.7124 13.4733C15.7124 12.4809 15.8768 11.5258 16.1799 10.6346Z" fill="#F7F7F7" fill-rule="evenodd" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="body-container">
+                <button id="addBtn" class="add-btn">
+                    <svg fill="none" preserveAspectRatio="none" viewBox="0 0 58 58"><circle cx="29" cy="29" fill="#6C63FF" r="25" /><path d="M27.5 39.5V30.5H18.5V27.5H27.5V18.5H30.5V27.5H39.5V30.5H30.5V39.5H27.5Z" fill="#F7F7F7" /></svg>
+                </button>
+                <div id="todoList" class="todo-list"></div>
+            </div>
+        </div>
+
+        <div id="modalOverlay" class="modal-overlay">
+            <div class="modal-content">
+                <h2 class="modal-title">NEW NOTE</h2>
+                <input type="text" id="newNoteInput" placeholder="Input your note..." class="modal-input">
+                <div class="modal-actions">
+                    <button id="cancelBtn" class="modal-btn cancel">CANCEL</button>
+                    <button id="applyBtn" class="modal-btn apply">APPLY</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

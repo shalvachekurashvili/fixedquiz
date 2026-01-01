@@ -1,0 +1,500 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+    height: 100vh; 
+    overflow: hidden;
+}
+
+.app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #f7f7f7;
+    transition: background 0.3s ease;
+}
+
+.app-container.dark-mode {
+    background: #1a1a2e;
+}
+
+.content-wrapper {
+    position: absolute;
+    width: 750px;
+    height: 710px;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding-top: 40px;
+    width: 100%;
+}
+
+.title {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 500;
+    font-size: 26px;
+    color: #252525;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.dark-mode .title {
+    color: #f7f7f7;
+}
+
+.controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+}
+
+.search-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 16px;
+    border: 1px solid #6c63ff;
+    border-radius: 5px;
+    height: 38px;
+}
+
+.search-input {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    color: #252525;
+    transition: color 0.3s ease;
+}
+
+.dark-mode .search-input {
+    color: #f7f7f7;
+}
+
+.search-input::placeholder {
+    color: #c3c1e5;
+}
+
+.search-icon {
+    flex-shrink: 0;
+    width: 21px;
+    height: 21px;
+}
+
+.search-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.filter-dropdown {
+    position: relative;
+}
+
+.filter-btn {
+    background: #6c63ff;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: #5952d9;
+}
+
+.filter-btn span {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: #f7f7f7;
+    text-transform: uppercase;
+}
+
+.arrow-icon {
+    width: 6px;
+    height: 3px;
+    transform: rotate(180deg);
+}
+
+.arrow-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.filter-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #6c63ff;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    min-width: 120px;
+    display: none;
+}
+
+.filter-menu.active {
+    display: block;
+}
+
+.filter-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    color: #f7f7f7;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.filter-option:hover {
+    background: #5952d9;
+}
+
+.filter-option:first-child {
+    border-radius: 5px 5px 0 0;
+}
+
+.filter-option:last-child {
+    border-radius: 0 0 5px 5px;
+}
+
+.dark-mode-btn {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.dark-mode-btn:hover {
+    opacity: 0.8;
+}
+
+.dark-mode-btn svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.body-container {
+    position: absolute;
+    left: 0;
+    top: 135px;
+    width: 100%;
+    height: 575px;
+}
+
+.add-btn {
+    position: absolute;
+    left: 692px;
+    top: 493px;
+    width: 50px;
+    height: 50px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.add-btn:hover {
+    transform: scale(1.1);
+}
+
+.add-btn svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.todo-list {
+    position: absolute;
+    left: 115px;
+    top: 30px;
+    width: 520px;
+    height: 545px;
+    overflow-y: auto;
+}
+
+.todo-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.todo-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.todo-list::-webkit-scrollbar-thumb {
+    background: #6c63ff;
+    border-radius: 4px;
+}
+
+.todo-list::-webkit-scrollbar-thumb:hover {
+    background: #5952d9;
+}
+
+.todo-item {
+    position: relative;
+    margin-bottom: 60px;
+}
+
+.todo-content {
+    display: flex;
+    align-items: start;
+    gap: 16px;
+}
+
+.checkbox {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border: 1px solid #6c63ff;
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+.checkbox:hover {
+    background: rgba(108, 99, 255, 0.2);
+}
+
+.checkbox.checked {
+    background: #6c63ff;
+}
+
+.checkbox.checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 12px;
+  border: solid #f7f7f7;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+
+.todo-text {
+    flex: 1;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: #252525;
+    text-transform: uppercase;
+    word-break: break-word;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.dark-mode .todo-text {
+    color: #f7f7f7;
+}
+
+.todo-text.completed {
+    font-weight: 400;
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.todo-text-input {
+    flex: 1;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: #252525;
+    text-transform: uppercase;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #6c63ff;
+    outline: none;
+    transition: color 0.3s ease;
+}
+
+.dark-mode .todo-text-input {
+    color: #f7f7f7;
+}
+
+.todo-options {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 0 8px;
+}
+
+.icon-btn {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+.icon-btn svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+.separator {
+    position: absolute;
+    left: 0;
+    top: 43px;
+    width: 520px;
+    height: 1px;
+}
+
+.separator svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.empty-state {
+    text-align: center;
+    font-family: 'Kanit', sans-serif;
+    font-size: 18px;
+    margin-top: 32px;
+    color: #252525;
+    opacity: 0.5;
+    transition: color 0.3s ease;
+}
+
+.dark-mode .empty-state {
+    color: #c3c1e5;
+}
+
+@media (max-width: 800px) {
+    .content-wrapper {
+        width: 90%;
+        max-width: 750px;
+    }
+
+    .todo-list {
+        left: 5%;
+        width: 90%;
+    }
+
+    .add-btn {
+        left: calc(90% - 50px);
+    }
+}
+/* ... [Keep all your original CSS here] ... */
+
+/* MODAL STYLES */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(37, 37, 37, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+    background: #F7F7F7;
+    width: 500px;
+    padding: 30px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+}
+.dark-mode .modal-content { background: #252525; border: 1px solid #6C63FF; }
+.modal-title { font-family: 'Kanit', sans-serif; font-size: 24px; text-align: center; margin-bottom: 25px; color: inherit; }
+.modal-input { width: 100%; padding: 12px; border: 1px solid #6C63FF; border-radius: 5px; background: transparent; color: inherit; outline: none; }
+.modal-actions { display: flex; justify-content: space-between; margin-top: 50px; }
+.modal-btn { padding: 10px 25px; border-radius: 5px; font-family: 'Kanit', sans-serif; cursor: pointer; font-weight: 500; }
+.cancel { background: transparent; border: 1px solid #6C63FF; color: #6C63FF; }
+.apply { background: #6C63FF; border: none; color: #F7F7F7; }
+
+/* EMPTY STATE ILLUSTRATION */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+}
+.empty-img { width: 180px; height: auto; margin-bottom: 20px; }
+.empty-state p { font-family: 'Kanit', sans-serif; font-size: 20px; color: inherit; }
+
+/* ... [KEEP ALL YOUR ORIGINAL CSS HERE] ... */
+
+/* MODAL STYLES */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(37, 37, 37, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+    background: #F7F7F7;
+    width: 500px;
+    padding: 30px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+}
+.dark-mode .modal-content { background: #252525; border: 1px solid #6C63FF; }
+.modal-title { font-family: 'Kanit', sans-serif; font-size: 24px; text-align: center; margin-bottom: 25px; color: inherit; }
+.modal-input { width: 100%; padding: 12px; border: 1px solid #6C63FF; border-radius: 5px; background: transparent; color: inherit; outline: none; }
+.modal-actions { display: flex; justify-content: space-between; margin-top: 50px; }
+.modal-btn { padding: 10px 25px; border-radius: 5px; font-family: 'Kanit', sans-serif; cursor: pointer; font-weight: 500; }
+.cancel { background: transparent; border: 1px solid #6C63FF; color: #6C63FF; }
+.apply { background: #6C63FF; border: none; color: #F7F7F7; }
+
+/* EMPTY STATE SVG STYLES */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 80px;
+    opacity: 1 !important; /* Ensure visibility */
+}
+.empty-svg { margin-bottom: 20px; }
+.empty-state p { font-family: 'Kanit', sans-serif; font-size: 20px; color: inherit; }
